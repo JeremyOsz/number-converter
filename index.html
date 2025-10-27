@@ -28,26 +28,26 @@
                         Select Country
                     </label>
                     <select id="country" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
-                        <option value="US">United States</option>
-                        <option value="UK">United Kingdom</option>
                         <option value="AU">Australia</option>
-                        <option value="DE">Germany</option>
-                        <option value="FR">France</option>
-                        <option value="IT">Italy</option>
-                        <option value="ES">Spain</option>
-                        <option value="NL">Netherlands</option>
-                        <option value="BE">Belgium</option>
-                        <option value="CH">Switzerland</option>
                         <option value="AT">Austria</option>
-                        <option value="SE">Sweden</option>
-                        <option value="NO">Norway</option>
+                        <option value="BE">Belgium</option>
+                        <option value="CZ">Czech Republic</option>
                         <option value="DK">Denmark</option>
                         <option value="FI">Finland</option>
-                        <option value="IE">Ireland</option>
-                        <option value="PT">Portugal</option>
-                        <option value="PL">Poland</option>
-                        <option value="CZ">Czech Republic</option>
+                        <option value="FR">France</option>
+                        <option value="DE">Germany</option>
                         <option value="GR">Greece</option>
+                        <option value="IE">Ireland</option>
+                        <option value="IT">Italy</option>
+                        <option value="NL">Netherlands</option>
+                        <option value="NO">Norway</option>
+                        <option value="PL">Poland</option>
+                        <option value="PT">Portugal</option>
+                        <option value="ES">Spain</option>
+                        <option value="SE">Sweden</option>
+                        <option value="CH">Switzerland</option>
+                        <option value="UK">United Kingdom</option>
+                        <option value="US">United States</option>
                     </select>
                 </div>
 
@@ -123,26 +123,26 @@
     <script>
         // Country phone code configuration
         const countryConfig = {
-            US: { code: '+1', format: '(XXX) XXX-XXXX', example: '5551234567', digits: 10, name: 'United States' },
-            UK: { code: '+44', format: 'XXXX XXXXXX', example: '02012345678', digits: 10, name: 'United Kingdom' },
             AU: { code: '+61', format: 'X XXXX XXXX', example: '0212345678', digits: 9, name: 'Australia' },
-            DE: { code: '+49', format: 'XXXX XXXXXXX', example: '03012345678', digits: 10, name: 'Germany' },
-            FR: { code: '+33', format: 'X XX XX XX XX', example: '0612345678', digits: 9, name: 'France' },
-            IT: { code: '+39', format: 'XXX XXXXXXX', example: '0612345678', digits: 10, name: 'Italy' },
-            ES: { code: '+34', format: 'XXX XXX XXX', example: '091234567', digits: 9, name: 'Spain' },
-            NL: { code: '+31', format: 'X XXX XXXX', example: '0612345678', digits: 9, name: 'Netherlands' },
-            BE: { code: '+32', format: 'XXX XX XX XX', example: '021234567', digits: 9, name: 'Belgium' },
-            CH: { code: '+41', format: 'XX XXX XX XX', example: '021234567', digits: 9, name: 'Switzerland' },
             AT: { code: '+43', format: 'X XXX XX XX', example: '01234567', digits: 8, name: 'Austria' },
-            SE: { code: '+46', format: 'XX XXX XX XX', example: '081234567', digits: 9, name: 'Sweden' },
-            NO: { code: '+47', format: 'XX XX XX XX', example: '21234567', digits: 8, name: 'Norway' },
+            BE: { code: '+32', format: 'XXX XX XX XX', example: '021234567', digits: 9, name: 'Belgium' },
+            CZ: { code: '+420', format: 'XXX XXX XXX', example: '601234567', digits: 9, name: 'Czech Republic' },
             DK: { code: '+45', format: 'XX XX XX XX', example: '20123456', digits: 8, name: 'Denmark' },
             FI: { code: '+358', format: 'XX XXXXXXX', example: '0123456789', digits: 9, name: 'Finland' },
+            FR: { code: '+33', format: 'X XX XX XX XX', example: '0612345678', digits: 9, name: 'France' },
+            DE: { code: '+49', format: 'XXXX XXXXXXX', example: '03012345678', digits: 10, name: 'Germany' },
+            GR: { code: '+30', format: 'XXX XXX XXXX', example: '2101234567', digits: 10, name: 'Greece' },
             IE: { code: '+353', format: 'X XXX XXXX', example: '081234567', digits: 9, name: 'Ireland' },
-            PT: { code: '+351', format: 'XXX XXX XXX', example: '091234567', digits: 9, name: 'Portugal' },
+            IT: { code: '+39', format: 'XXX XXXXXXX', example: '0612345678', digits: 10, name: 'Italy' },
+            NL: { code: '+31', format: 'X XXX XXXX', example: '0612345678', digits: 9, name: 'Netherlands' },
+            NO: { code: '+47', format: 'XX XX XX XX', example: '21234567', digits: 8, name: 'Norway' },
             PL: { code: '+48', format: 'XXX XXX XXX', example: '601234567', digits: 9, name: 'Poland' },
-            CZ: { code: '+420', format: 'XXX XXX XXX', example: '601234567', digits: 9, name: 'Czech Republic' },
-            GR: { code: '+30', format: 'XXX XXX XXXX', example: '2101234567', digits: 10, name: 'Greece' }
+            PT: { code: '+351', format: 'XXX XXX XXX', example: '091234567', digits: 9, name: 'Portugal' },
+            ES: { code: '+34', format: 'XXX XXX XXX', example: '091234567', digits: 9, name: 'Spain' },
+            SE: { code: '+46', format: 'XX XXX XX XX', example: '081234567', digits: 9, name: 'Sweden' },
+            CH: { code: '+41', format: 'XX XXX XX XX', example: '021234567', digits: 9, name: 'Switzerland' },
+            UK: { code: '+44', format: 'XXXX XXXXXX', example: '02012345678', digits: 10, name: 'United Kingdom' },
+            US: { code: '+1', format: '(XXX) XXX-XXXX', example: '5551234567', digits: 10, name: 'United States' }
         };
 
         // Format phone number based on country
