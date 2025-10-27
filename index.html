@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Number Area Code Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-12 max-w-2xl">
+        <div class="bg-white rounded-xl shadow-xl p-8">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Phone Number Converter</h1>
+                <p class="text-gray-600">Convert local numbers to international format (WhatsApp ready!)</p>
+            </div>
+
+            <!-- Form -->
+            <div class="space-y-6">
+                <div>
+                    <label for="country" class="block text-sm font-medium text-gray-700 mb-2">
+                        Select Country
+                    </label>
+                    <select id="country" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                        <option value="US">United States</option>
+                        <option value="UK">United Kingdom</option>
+                        <option value="AU">Australia</option>
+                        <option value="DE">Germany</option>
+                        <option value="FR">France</option>
+                        <option value="IT">Italy</option>
+                        <option value="ES">Spain</option>
+                        <option value="NL">Netherlands</option>
+                        <option value="BE">Belgium</option>
+                        <option value="CH">Switzerland</option>
+                        <option value="AT">Austria</option>
+                        <option value="SE">Sweden</option>
+                        <option value="NO">Norway</option>
+                        <option value="DK">Denmark</option>
+                        <option value="FI">Finland</option>
+                        <option value="IE">Ireland</option>
+                        <option value="PT">Portugal</option>
+                        <option value="PL">Poland</option>
+                        <option value="CZ">Czech Republic</option>
+                        <option value="GR">Greece</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="phoneNumber" class="block text-sm font-medium text-gray-700 mb-2">
+                        Enter Phone Number (without area code)
+                    </label>
+                    <input 
+                        type="text" 
+                        id="phoneNumber" 
+                        placeholder="e.g., 5551234567 or 02012345678"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
+                    >
+                    <p class="text-xs text-gray-500 mt-2">Enter local number (leading 0 will be removed automatically)</p>
+                </div>
+
+                <button 
+                    id="convertBtn"
+                    onclick="convertPhoneNumber()"
+                    class="w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                    Convert
+                </button>
+
+                <!-- Result -->
+                <div id="resultContainer" class="hidden mt-6">
+                    <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded">
+                        <h3 class="text-sm font-semibold text-indigo-800 mb-2">Converted Number:</h3>
+                        <p id="convertedNumber" class="text-2xl font-bold text-indigo-900"></p>
+                        <p id="phoneFormat" class="text-sm text-indigo-700 mt-2"></p>
+                    </div>
+                    <div id="notificationContainer"></div>
+                    
+                    <div class="mt-4 flex gap-2">
+                        <button 
+                            onclick="copyToClipboard('convertedNumber')"
+                            class="flex-1 bg-gray-600 text-white py-2 rounded-lg font-medium hover:bg-gray-700 transition"
+                        >
+                            Copy Number
+                        </button>
+                        <button 
+                            onclick="copyToClipboard('phoneFormat')"
+                            class="flex-1 bg-indigo-600 text-white py-2 rounded-lg font-medium hover:bg-indigo-700 transition"
+                        >
+                            Copy Formatted
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Error -->
+                <div id="errorContainer" class="hidden mt-6">
+                    <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded">
+                        <p id="errorMessage" class="text-red-800"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Section -->
+            <div class="mt-8 pt-8 border-t border-gray-200">
+                <h3 class="text-sm font-semibold text-gray-700 mb-3">Format Information:</h3>
+                <div id="formatInfo" class="text-sm text-gray-600 space-y-1">
+                    <p>👈 Select a country to see format details</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <p class="text-center text-gray-500 text-sm mt-6">
+            Made with ❤️ for international communication
+        </p>
+    </div>
+
+    <script>
+        // Country phone code configuration
+        const countryConfig = {
+            US: { code: '+1', format: '(XXX) XXX-XXXX', example: '5551234567', digits: 10, name: 'United States' },
+            UK: { code: '+44', format: 'XXXX XXXXXX', example: '02012345678', digits: 10, name: 'United Kingdom' },
+            AU: { code: '+61', format: 'X XXXX XXXX', example: '0212345678', digits: 9, name: 'Australia' },
+            DE: { code: '+49', format: 'XXXX XXXXXXX', example: '03012345678', digits: 10, name: 'Germany' },
+            FR: { code: '+33', format: 'X XX XX XX XX', example: '0612345678', digits: 9, name: 'France' },
+            IT: { code: '+39', format: 'XXX XXXXXXX', example: '0612345678', digits: 10, name: 'Italy' },
+            ES: { code: '+34', format: 'XXX XXX XXX', example: '091234567', digits: 9, name: 'Spain' },
+            NL: { code: '+31', format: 'X XXX XXXX', example: '0612345678', digits: 9, name: 'Netherlands' },
+            BE: { code: '+32', format: 'XXX XX XX XX', example: '021234567', digits: 9, name: 'Belgium' },
+            CH: { code: '+41', format: 'XX XXX XX XX', example: '021234567', digits: 9, name: 'Switzerland' },
+            AT: { code: '+43', format: 'X XXX XX XX', example: '01234567', digits: 8, name: 'Austria' },
+            SE: { code: '+46', format: 'XX XXX XX XX', example: '081234567', digits: 9, name: 'Sweden' },
+            NO: { code: '+47', format: 'XX XX XX XX', example: '21234567', digits: 8, name: 'Norway' },
+            DK: { code: '+45', format: 'XX XX XX XX', example: '20123456', digits: 8, name: 'Denmark' },
+            FI: { code: '+358', format: 'XX XXXXXXX', example: '0123456789', digits: 9, name: 'Finland' },
+            IE: { code: '+353', format: 'X XXX XXXX', example: '081234567', digits: 9, name: 'Ireland' },
+            PT: { code: '+351', format: 'XXX XXX XXX', example: '091234567', digits: 9, name: 'Portugal' },
+            PL: { code: '+48', format: 'XXX XXX XXX', example: '601234567', digits: 9, name: 'Poland' },
+            CZ: { code: '+420', format: 'XXX XXX XXX', example: '601234567', digits: 9, name: 'Czech Republic' },
+            GR: { code: '+30', format: 'XXX XXX XXXX', example: '2101234567', digits: 10, name: 'Greece' }
+        };
+
+        // Format phone number based on country
+        function formatPhoneNumber(phone, country) {
+            const config = countryConfig[country];
+            if (!config) return phone;
+
+            // Remove non-digit characters
+            const digits = phone.replace(/\D/g, '');
+            
+            // For display, format according to country
+            let formatted = digits;
+            const format = config.format;
+            
+            if (format && digits.length === config.digits) {
+                let formattedNumber = '';
+                let digitIndex = 0;
+                
+                for (let i = 0; i < format.length; i++) {
+                    if (format[i] === 'X') {
+                        if (digitIndex < digits.length) {
+                            formattedNumber += digits[digitIndex];
+                            digitIndex++;
+                        }
+                    } else {
+                        formattedNumber += format[i];
+                    }
+                }
+                formatted = formattedNumber;
+            }
+
+            return formatted;
+        }
+
+        // Convert phone number
+        function convertPhoneNumber() {
+            const country = document.getElementById('country').value;
+            const phoneInput = document.getElementById('phoneNumber').value;
+            const resultContainer = document.getElementById('resultContainer');
+            const errorContainer = document.getElementById('errorContainer');
+            const notificationContainer = document.getElementById('notificationContainer');
+            
+            // Hide previous results and clear notifications
+            resultContainer.classList.add('hidden');
+            errorContainer.classList.add('hidden');
+            notificationContainer.innerHTML = '';
+            
+            // Validate input
+            if (!phoneInput.trim()) {
+                showError('Please enter a phone number');
+                return;
+            }
+            
+            const config = countryConfig[country];
+            if (!config) {
+                showError('Invalid country selected');
+                return;
+            }
+            
+            // Remove non-digit characters for validation
+            let digits = phoneInput.replace(/\D/g, '');
+            
+            // Validate digit count
+            if (digits.length === 0) {
+                showError('Phone number must contain at least one digit');
+                return;
+            }
+            
+            // Store original to check if leading zero was removed
+            const hadLeadingZero = digits.startsWith('0');
+            
+            // Remove leading zero for international format
+            // This is important for WhatsApp and other services
+            if (digits.startsWith('0')) {
+                digits = digits.substring(1);
+            }
+            
+            // Create full international number
+            const fullNumber = config.code + ' ' + digits;
+            const formattedNumber = config.code + ' ' + formatPhoneNumber(digits, country);
+            
+            // Display result
+            document.getElementById('convertedNumber').textContent = fullNumber;
+            document.getElementById('phoneFormat').textContent = formattedNumber;
+            
+            // Show a note if leading zero was removed
+            if (hadLeadingZero) {
+                const notification = document.createElement('div');
+                notification.className = 'mt-4 bg-amber-50 border-l-4 border-amber-500 p-3 rounded';
+                notification.innerHTML = `
+                    <p class="text-sm text-amber-800">
+                        <strong>Note:</strong> Leading zero removed. The "0" prefix is for domestic calls only and shouldn't be included in international format.
+                    </p>
+                `;
+                notificationContainer.appendChild(notification);
+            }
+            
+            resultContainer.classList.remove('hidden');
+        }
+
+        // Show error
+        function showError(message) {
+            const errorContainer = document.getElementById('errorContainer');
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.textContent = message;
+            errorContainer.classList.remove('hidden');
+        }
+
+        // Copy to clipboard
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const text = element.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                // Show temporary success message
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                btn.classList.add('bg-green-600');
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.classList.remove('bg-green-600');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+            });
+        }
+
+        // Update format info when country changes
+        document.getElementById('country').addEventListener('change', function() {
+            const country = this.value;
+            const config = countryConfig[country];
+            const formatInfo = document.getElementById('formatInfo');
+            
+            if (config) {
+                formatInfo.innerHTML = `
+                    <p><strong>${config.name}</strong></p>
+                    <p>Country Code: <span class="font-mono">${config.code}</span></p>
+                    <p>Format: <span class="font-mono">${config.format}</span></p>
+                    <p>Example: <span class="font-mono">${config.example}</span></p>
+                `;
+            }
+        });
+
+        // Trigger on Enter key
+        document.getElementById('phoneNumber').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                convertPhoneNumber();
+            }
+        });
+
+        // Initialize format info
+        document.getElementById('country').dispatchEvent(new Event('change'));
+    </script>
+</body>
+</html>
+
